@@ -1,6 +1,6 @@
 // Guarda os arquivos do app para abrir sem internet. Os dados do servidor não passam por aqui.
-const CACHE = 'brasa-9';
-const BASE = ['./', './manifest.webmanifest', './icone.svg', './icone-192.png', './icone-512.png'];
+const CACHE = 'brasa-10';
+const BASE = ['./', './manifest.webmanifest', './icone.svg', './fogueira-192.png', './fogueira-512.png', './fogueira-mascara-192.png', './fogueira-mascara-512.png'];
 self.addEventListener('install', (e) => e.waitUntil((async () => {
   const cache = await caches.open(CACHE);
   await cache.addAll(BASE.map((u) => new Request(u, { cache: 'reload' })));
