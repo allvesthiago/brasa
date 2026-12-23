@@ -1,11 +1,14 @@
 // Guarda os arquivos do app para abrir sem internet. Os dados do servidor não passam por aqui.
-const CACHE = 'brasa-3';
+const CACHE = 'brasa-5';
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
+self.addEventListener('activate', (e) => e.waitUntil((async () => {
+  const antigos = (await caches.keys()).filter((c) => c.startsWith('brasa-') && c !== CACHE);
+  await Promise.all(antigos.map((c) => caches.delete(c)));
+  await clients.claim();
+})()));
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  const doApp = url.origin === location.origin || url.hostname.endsWith('.gstatic.com') || url.hostname === 'fonts.googleapis.com';
-  if (e.request.method !== 'GET' || !doApp) return;
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const chave = e.request.mode === 'navigate' ? './' : e.request;
